@@ -10,28 +10,7 @@ namespace HomeWork2.Task3
         {
             c = a + b;
 
-            b = (int)Math.Pow(b, 2);
+            b = b*b;
         }
     }
-
-
-
-    //public class Program
-    //{
-    //    public static void Main(string[] args)
-    //    {
-    //        int a = 10;
-    //        int b = 5;
-    //        int c;
-
-    //        NumbersAnalyze.AnalyzeNumbers(a, ref b, out c);
-
-    //        Console.Write($"a = {a}");
-    //        Console.WriteLine("");
-    //        Console.Write($"b = {b}");
-    //        Console.WriteLine("");
-    //        Console.Write($"c = {c}");
-
-    //    }
-    //}
 }

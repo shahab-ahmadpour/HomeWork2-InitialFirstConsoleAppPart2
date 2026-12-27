@@ -6,27 +6,36 @@ namespace HomeWork2.Task1
 {
     public class Student
     {
-        private string name;
+        private string name = "";
 
         private int age;
+
+        bool isAgeValid = false;
 
 
         public string Name
         {
             get { return name; }
-            set { name = value; }
+            set { if (value == null || value.Trim() == "") { Console.WriteLine("Invalid Name Try Again"); } else { name = value; } }
         }
 
 
         public int Age
         {
             get { return age; }
-            set { age = value; }
+            set { if (value < 0) { Console.WriteLine("Invalid age Try Again"); } else { age = value; isAgeValid = true; }  }
         }
 
         public void Introduce()
         {
-            Console.WriteLine($"Hello, my name is {Name} and I am {Age} years old.");
+            if (Name == null || Name.Trim() == "" || Age < 0 || !isAgeValid)
+            {
+                Console.WriteLine("I cannot introduce you. Invalid student information.");
+            }
+            else
+            {
+                Console.WriteLine($"Hello, my name is {Name} and I am {Age} years old.");
+            }
         }
 
         public Student(string name, int age)
@@ -35,19 +44,4 @@ namespace HomeWork2.Task1
             Age = age;
         }
     }
-
-    //public class Program
-    //{
-    //    public static void Main(string[] args)
-    //    {
-    //        Student st1 = new Student("shahab", 30);
-    //        Student st2 = new Student("Ali", 25);
-
-    //        st1.Introduce();
-
-    //        st2.Introduce();
-
-    //    }
-    //}
-
 }

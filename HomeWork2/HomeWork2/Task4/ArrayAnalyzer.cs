@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace HomeWork2.Task4
@@ -8,7 +7,13 @@ namespace HomeWork2.Task4
     {
         public void AnalyzeArray(int[] numbers, ref int max, out double average)
         {
-            if (numbers.Length == 0)
+            if(numbers == null)
+            {
+                Console.WriteLine("Arrays cannot be null");
+                max = 0;
+                average = 0;
+            }
+            else if (numbers.Length == 0)
             {
                 max = 0;
                 average = 0;
@@ -38,35 +43,4 @@ namespace HomeWork2.Task4
         }
 
     }
-
-    //public class Program
-    //{
-    //    public static void Main(string[] args)
-    //    {
-    //        Console.WriteLine("Enter Lentgh of Array : ");
-
-    //        int Length = int.Parse(Console.ReadLine());
-
-    //        int[] numbers = new int[Length];
-
-    //        for (int i = 0; i < Length; i++)
-    //        {
-    //            Console.WriteLine("Enter a number : ");
-    //            int AddedNum = int.Parse(Console.ReadLine());
-    //            numbers[i] = AddedNum;
-    //        }
-
-    //        int max = 0;
-
-    //        double average = 0;
-
-    //        ArrayAnalyzer test = new ArrayAnalyzer();
-
-    //        test.AnalyzeArray(numbers, ref max, out average);
-
-    //        Console.WriteLine("");
-    //        Console.WriteLine($"Maximum Number : {max}");
-    //        Console.WriteLine($"Avrage of Array : {average}");
-    //    }
-    //}
 }

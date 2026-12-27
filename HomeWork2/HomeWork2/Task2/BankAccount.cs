@@ -1,39 +1,58 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace HomeWork2.Task2
 {
     public class BankAccount
     {
-        private int balance;
+        private decimal balance;
 
-        public int Balance
+        public decimal Balance
         {
             get { return balance; }
-            set { balance = value; }
+            private set { balance = value; }
         }
 
 
-        public BankAccount(int Amount)
+        public BankAccount(decimal Amount)
         {
-            Balance = Amount;
-        }
-
-        public void Deposit(double amount)
-        {
-            Balance += (int)amount;
-        }
-
-        public void Withdraw(double amount)
-        {
-            if (Balance < amount)
+            if(Amount < 0)
             {
-                Console.WriteLine("Not Enough Balance");
+                Console.WriteLine("Initial balance cannot be negative.");
             }
             else
             {
-                Balance -= (int)amount;
+                Balance = Amount;
+            }
+            
+        }
+
+        public void Deposit(decimal amount)
+        {
+            if (amount <= 0)
+            {
+                Console.WriteLine("You must enter an amount greater than zero.");
+            }
+            else
+            {
+                Balance += amount;
+            }
+        }
+
+        public void Withdraw(decimal amount)
+        {
+            if (amount <= 0)
+            {
+                Console.WriteLine("You must enter an amount greater than zero.");
+            }
+            else if(Balance < amount)
+            {
+                Console.WriteLine("Not Enough Balance");
+
+            }
+            else
+            {
+                    Balance -= amount;
             }
 
         }
@@ -43,20 +62,4 @@ namespace HomeWork2.Task2
             Console.WriteLine(balance);
         }
     }
-
-    //public class Program
-    //{
-    //    public static void Main(string[] args)
-    //    {
-    //        BankAccount bk1 = new BankAccount(1000);
-
-    //        Console.Write("Bardasht : ");
-    //        double a = double.Parse(Console.ReadLine());
-
-    //        bk1.Withdraw(a);
-
-    //        bk1.ShowBalance();
-
-    //    }
-    //}
 }
